@@ -1,0 +1,32 @@
+---
+title: Quarto 1
+author: Gokul Patibandla
+format: html
+---
+
+```{r}
+#| message: false
+#| echo: false
+library(tidyverse)
+library(palmerpenguins)
+```
+
+```{r}
+#| message: false
+#| warning: false
+ggplot(penguins, aes(x = bill_length_mm,
+                     y = bill_depth_mm,
+                     color = species)) +
+  geom_point(alpha = 0.7, size = 2) +
+  labs(
+    title = "Penguin Bill Dimensions by Species",
+    x = "Bill Length (mm)",
+    y = "Bill Depth (mm)",
+    color = "Species"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 16),
+    legend.position = "bottom"
+  )
+```
